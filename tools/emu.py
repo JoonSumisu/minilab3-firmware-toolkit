@@ -1,4 +1,4 @@
-#!/opt/homebrew/bin/python3
+#!/usr/bin/env python3
 """emu.py — 用 Unicorn(Cortex-M0 模型) 真执行最终镜像里的扩展代码, 做机器级测试。
    A. 透传一致性(双键盘关): H1 从挂钩点、H2/H3/H5 从原生函数入口进入 (cs5 起: 原生 prologue 照跑, 钩子是 prologue 之后的 bl; 垫分发函数
       另有一例经原厂 thunk 进入 = 真机上的进入路径), 透传

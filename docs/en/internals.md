@@ -10,8 +10,8 @@ there disagree, the code wins and this page has a bug -- please report it.
 
 ## 1. The chip
 
-STM32G0B0RET6: a Cortex-M0+ (ARMv6-M: Thumb-1 plus a few Thumb-2 branches, no `ldrb r0,[r0,r1]`
-strangeness to exploit, no CFSR / BFAR), 512 KB flash in 2 KB pages, 144 KB SRAM at `0x20000000..0x20024000`.
+STM32G0B0RET6: a Cortex-M0+ (ARMv6-M: Thumb-1 plus a few Thumb-2 branch and literal-load encodings; no
+CFSR / BFAR), 512 KB flash in 2 KB pages, 144 KB SRAM at `0x20000000..0x20024000`.
 Code that calls into the stock firmware obeys the AAPCS: `r0-r3` and `r12` do not survive a call, `r4-r11`
 do, and `sp` is a multiple of 8 at every call boundary.
 
@@ -68,8 +68,8 @@ and stay below `0x0803B800`. The bootloader accepted that on the unit this was d
 | `0x20020060..0x200200F7` | our black-box block `DIAG` (152 B) |
 | `0x20024000` | initial stack pointer; the stack grows down towards our blocks (16 KB of room) |
 
-Our blocks sit 128 KB above the last stock variable and 16 KB below the stack top, so nothing of the stock
-firmware touches them. SRAM keeps its content across a software reset and across the bootloader's jump
+Our blocks start 128 KB above the base of SRAM (103 KB above the last stock variable) and end 16 KB below
+the stack top, so nothing of the stock firmware touches them. SRAM keeps its content across a software reset and across the bootloader's jump
 into the application; only a power cycle clears it. That is why both blocks start with a magic word that
 random power-on SRAM cannot produce, and why the black box can report a fault after the reset it causes.
 

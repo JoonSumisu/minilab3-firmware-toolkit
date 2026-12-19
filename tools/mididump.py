@@ -1,4 +1,4 @@
-#!/opt/homebrew/bin/python3
+#!/usr/bin/env python3
 """USB MIDI listener for the cs9 black box (src/ml3x_diag.S): markers and 51-symbol records that the
 MiniLab 3 sends as CC on MIDI channel 16 (see tools/ml3record.py), decoded with the symbol table of the
 image the device runs and the stock function list.  Needs python-rtmidi (requirements.txt):
