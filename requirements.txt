@@ -1,0 +1,6 @@
+# the Python packages of tools/ (everything else is the standard library)
+# tools/build.py, verify.py, emu.py, faultdecode.py:
+capstone>=5.0
+unicorn>=2.1
+# tools/mididump.py, p42.py:
+rtmidi>=1.5

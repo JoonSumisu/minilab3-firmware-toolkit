@@ -1,0 +1,17 @@
+# Arturia's firmware and everything built from it never belong in a repository.
+# firmware/ holds the stock image you supply yourself (tools/extract_fw.py writes it); build/ the images.
+firmware/*
+!firmware/README.md
+*.mnl3
+*.bin
+*.verified
+build/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.mutbak
+
+.DS_Store
