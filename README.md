@@ -154,6 +154,18 @@ velocity curve, other scales, a second mode on user program 2. Read [AGENTS.md](
 written for AI agents and works for people too. Documentation is maintained in English and Chinese; keep
 both in step.
 
+## Acknowledgements
+
+This stands on what the community did with this controller and with other Arturia instruments before it:
+
+* [matttturnbull/minilab3](https://github.com/matttturnbull/minilab3) -- "Resources and hacks for Arturia
+  MiniLab 3 MIDI controller": the earlier project on this device (an Ableton Live control surface).
+* [gbryant/microfreak-emu](https://github.com/gbryant/microfreak-emu) and its sibling `microfreak-tools` --
+  research on the Arturia MicroFreak's firmware and bootloader, with a `peek` command that reads the
+  bootloader out of the instrument: the same idea as the read-out used to analyse this device's bootloader.
+
+Built on Capstone, Unicorn, the GNU Arm toolchain, libusb and python-rtmidi.
+
 ## Disclaimer and license
 
 Not affiliated with, endorsed by or supported by Arturia. "Arturia" and "MiniLab" are trademarks of

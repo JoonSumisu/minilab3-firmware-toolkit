@@ -126,6 +126,15 @@ bootloader 永远不会被写，退路永远存在：按住 **Shift + Hold** 插
 
 适合照着参考功能的套路做的点子：更多和弦类型、Latch、自制的琶音器、力度曲线、别的音阶、用户程序 2 上的第二种模式。请先读 [AGENTS.zh-CN.md](AGENTS.zh-CN.md)——它是写给 AI Agent 的，对人同样适用。文档用中英文双语维护，请两边一起改。
 
+## 致谢
+
+本工作站在社区此前对这台控制器、以及对其它 Arturia 乐器所做工作的肩膀上：
+
+* [matttturnbull/minilab3](https://github.com/matttturnbull/minilab3) —— “Resources and hacks for Arturia MiniLab 3 MIDI controller”：这台设备上更早的项目（Ableton Live 控制面板）。
+* [gbryant/microfreak-emu](https://github.com/gbryant/microfreak-emu) 及其姊妹仓库 `microfreak-tools` —— 对 Arturia MicroFreak 固件和 bootloader 的研究，其中 `peek` 命令能从乐器里读出 bootloader：和分析这台设备的 bootloader 时用的读出办法是同一个思路。
+
+构建在 Capstone、Unicorn、GNU Arm 工具链、libusb 和 python-rtmidi 之上。
+
 ## 免责声明与许可
 
 与 Arturia 无关联，未获其认可或支持。“Arturia”和“MiniLab”是 Arturia 的商标。Arturia 的固件版权归 Arturia，不在本仓库里；你需要自行从 Arturia 获取。
